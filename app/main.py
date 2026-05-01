@@ -1,9 +1,8 @@
 import asyncio
-import os
-from dotenv import load_dotenv
 
 from aiogram import Bot, Dispatcher
 
+from app.config import BOT_TOKEN
 from app.db.db import Base, engine
 from app.handlers.add_event import router as add_event_router
 from app.handlers.cancel import router as cancel_router
@@ -12,13 +11,6 @@ from app.handlers.delete import router as delete_router
 from app.handlers.show_events import router as show_events_router
 from app.handlers.history import router as show_history_router
 from app.services.reminder import check_events
-
-load_dotenv()
-
-BOT_TOKEN = os.getenv("BOT_TOKEN")
-
-if not BOT_TOKEN:
-    raise ValueError("BOT_TOKEN is not set in .env file")
 
 
 async def init_db() -> None:
